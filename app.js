@@ -54,9 +54,9 @@ async function initBook(){
     let vid;
     const due=it.soon&&it.soon!=='soon'?Date.parse(it.soon+' 00:00:00'):NaN;
     const live=!isNaN(due)&&due<=Date.now();
-    if(it.soon&&!live) vid=`<span class="btn btn-vid off" title="This video is scheduled and goes live on that date">\u25B6 Video ${it.soon==='soon'?'coming soon':'from '+esc(it.soon)}</span>`;
-    else if(it.url) vid=`<a class="btn btn-vid" href="${it.url}" target="_blank" rel="noopener">\u25B6 Watch solution</a>`;
-    else vid=`<span class="btn btn-vid off">\u25B6 No video yet</span>`;
+    if(it.soon&&!live) vid=`<span class="btn btn-vid off" title="This video is scheduled and goes live on that date"><img class="bi" src="img/gureba-mark.png" alt="">Video ${it.soon==='soon'?'coming soon':'from '+esc(it.soon)}</span>`;
+    else if(it.url) vid=`<a class="btn btn-vid" href="${it.url}" target="_blank" rel="noopener"><img class="bi" src="img/gureba-mark.png" alt="">Watch solution</a>`;
+    else vid=`<span class="btn btn-vid off"><img class="bi" src="img/gureba-mark.png" alt="">No video yet</span>`;
     return `<article class="q ph" data-i="${idx}">
       <div class="qh"><span class="qn">${it._i}</span><span class="qt">${esc(it.title||'')}</span>
       ${it.marks?`<span class="qm">${it.marks} mark${it.marks>1?'s':''}</span>`:''}</div>
@@ -117,7 +117,7 @@ async function initIndex(){
     const bs=books.filter(b=>b.sub===sub);
     if(!bs.length) continue;
     html+=`<h2>${label}</h2><div class="grid">`+bs.map(b=>
-      `<a class="bk" href="book.html?b=${b.slug}"><h3>${b.title}</h3>
+      `<a class="bk" href="book.html?b=${b.slug}"><h3><img class="bi" src="img/gureba-mark.png" alt="">${b.title}</h3>
        <div class="m">${b.sections} section${b.sections>1?'s':''}</div>
        <div class="n">${b.n.toLocaleString('en')} solved questions →</div></a>`).join('')+'</div>';
   }
