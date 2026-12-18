@@ -1,3 +1,7 @@
+/* ---- hata bildirimi: Google Form on-doldurma adresi.
+   {REF} yerine sorunun referansi konur. Bos birakilirsa buton gorunmez. ---- */
+const REPORT='';
+
 /* ---- LaTeX + figure rendering: same rules as the printed book ---- */
 const DOL='\u0001';
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -62,7 +66,8 @@ async function initBook(){
       ${it.marks?`<span class="qm">${it.marks} mark${it.marks>1?'s':''}</span>`:''}</div>
       <div class="src">${esc(it.src||'')}</div>
       <div class="prompt"></div>${it.qfig?'<div class="slot-qfig"></div>':''}
-      <div class="acts"><button class="btn btn-sol">Show solution</button>${vid}</div>
+      <div class="acts"><button class="btn btn-sol">Show solution</button>${vid}
+        ${REPORT?`<a class="rep" target="_blank" rel="noopener" href="${REPORT.replace('{REF}',encodeURIComponent(meta.title+' \u00b7 '+(it.src||'')+' \u00b7 '+(it.title||'')))}">Report a problem</a>`:''}</div>
       <div class="sol" hidden></div></article>`;
   }
   function render(q){

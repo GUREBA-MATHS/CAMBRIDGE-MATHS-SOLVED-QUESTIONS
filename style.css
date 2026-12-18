@@ -114,3 +114,8 @@ footer .wrap{align-items:center}
 .fbrand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:600}
 .fbrand img{width:30px;height:30px;border-radius:7px}
 .bk .bi{width:20px;height:20px;border-radius:5px;vertical-align:-4px;margin-right:7px;opacity:.9}
+
+.rep{margin-left:auto;align-self:center;font-size:12.5px;color:var(--soft);
+  text-decoration:none;border-bottom:1px dotted var(--line)}
+.rep:hover{color:var(--orange);border-bottom-color:var(--orange)}
+@media (max-width:620px){.rep{margin-left:0}}
