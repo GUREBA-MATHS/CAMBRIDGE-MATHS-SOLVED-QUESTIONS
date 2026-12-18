@@ -1,6 +1,6 @@
 /* ---- hata bildirimi: Google Form on-doldurma adresi.
    {REF} yerine sorunun referansi konur. Bos birakilirsa buton gorunmez. ---- */
-const REPORT='';
+const REPORT='https://docs.google.com/forms/d/e/1FAIpQLSfUrfP-0gKjM_a5YMM8PHrbRiKkgJQ6Hm5vXnlw2-YMR4bzlA/viewform?usp=pp_url&entry.2109400878={REF}';
 
 /* ---- LaTeX + figure rendering: same rules as the printed book ---- */
 const DOL='\u0001';
