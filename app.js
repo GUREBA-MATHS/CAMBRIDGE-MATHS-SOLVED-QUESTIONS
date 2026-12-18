@@ -109,6 +109,49 @@ async function initBook(){
     window._spy=on; document.addEventListener('scroll',on,{passive:true}); on();
   }
   render('');
+  const want=parseInt(p.get('i'),10);
+  if(!isNaN(want)){
+    const el=main.querySelector(`.q[data-i="${want}"]`);
+    if(el){ hydrate(el); io.unobserve(el); el.classList.add('hit');
+      setTimeout(()=>el.scrollIntoView({block:'center'}),60); }
+  }
+}
+
+/* ---- site geneli arama ---- */
+async function initSearch(){
+  const books=await (await fetch('data/books.json')).json();
+  const bmap={}; books.forEach(b=>bmap[b.slug]=b);
+  const box=document.getElementById('q'), out=document.getElementById('res'),
+        cnt=document.getElementById('cnt');
+  let idx=null;
+  const q0=new URLSearchParams(location.search).get('q')||'';
+  box.value=q0;
+  async function load(){ if(!idx) idx=await (await fetch('data/search.json')).json(); return idx; }
+  function run(s){
+    s=s.trim().toLowerCase();
+    if(s.length<2){ out.innerHTML='<p class="empty">Type at least two letters.</p>'; cnt.textContent=''; return; }
+    const words=s.split(/\s+/);
+    const hit=idx.filter(r=>{ const h=(r[2]+' '+r[3]+' '+r[4]+' '+r[5]).toLowerCase();
+                              return words.every(w=>h.includes(w)); });
+    cnt.textContent=hit.length.toLocaleString('en')+' of 8,485 questions';
+    if(!hit.length){ out.innerHTML='<p class="empty">Nothing matches that search.</p>'; return; }
+    const mark=t=>{ let o=esc(t); for(const w of words){
+        o=o.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>'); } return o; };
+    out.innerHTML=hit.slice(0,300).map(r=>{
+      const b=bmap[r[0]]||{title:r[0],sub:''};
+      return `<a class="sr" href="book.html?b=${r[0]}&i=${r[1]}">
+        <div class="srt">${mark(r[2])}</div>
+        <div class="srp">${mark(r[4])}</div>
+        <div class="srm">${esc(b.title)} \u00b7 ${esc(r[5])} \u2014 ${esc(r[3])}</div></a>`;}).join('')
+      +(hit.length>300?`<p class="empty">Showing the first 300 of ${hit.length}. Add another word to narrow it.</p>`:'');
+  }
+  let t; box.addEventListener('input',()=>{ clearTimeout(t); t=setTimeout(async()=>{
+      await load(); run(box.value);
+      history.replaceState(null,'','search.html?q='+encodeURIComponent(box.value)); },200); });
+  out.innerHTML='<p class="empty">Loading the question index\u2026</p>';
+  await load();
+  if(q0) run(q0); else out.innerHTML='<p class="empty">Search by topic, question title, or paper \u2014 try <b>vectors</b>, <b>0580/42</b> or <b>compound interest</b>.</p>';
+  box.focus();
 }
 
 /* ---- index page ---- */

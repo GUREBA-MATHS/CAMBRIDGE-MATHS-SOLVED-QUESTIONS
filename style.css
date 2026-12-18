@@ -119,3 +119,24 @@ footer .wrap{align-items:center}
   text-decoration:none;border-bottom:1px dotted var(--line)}
 .rep:hover{color:var(--orange);border-bottom-color:var(--orange)}
 @media (max-width:620px){.rep{margin-left:0}}
+
+/* ---------- arama sayfasi ---------- */
+.srch{padding:30px 0 70px}
+.bigsearch{width:100%;max-width:760px;padding:14px 18px;font:inherit;font-size:16px;
+  border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);margin:4px 0 26px}
+.bigsearch:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(47,111,85,.13)}
+.sr{display:block;background:var(--card);border:1px solid var(--line2);border-radius:10px;
+  padding:13px 16px;margin-bottom:9px;text-decoration:none;color:inherit;transition:.13s}
+.sr:hover{border-color:var(--green);box-shadow:0 3px 11px rgba(21,55,44,.07)}
+.srt{font-weight:650;color:var(--deep);letter-spacing:-.01em}
+.srp{color:var(--muted);font-size:14px;margin-top:3px}
+.srm{color:var(--soft);font-size:12px;margin-top:6px}
+.sr mark{background:#fdf0cf;color:inherit;padding:0 1px;border-radius:2px}
+.q.hit{border-color:var(--green);box-shadow:0 0 0 3px rgba(47,111,85,.14)}
+.topsearch{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:8px;
+  color:#fff;padding:8px 12px;width:260px;font:inherit;font-size:14px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:7px}
+.topsearch:hover{background:rgba(255,255,255,.2);color:#fff}
+.herosearch{display:inline-flex;align-items:center;gap:9px;margin-top:26px;background:#fff;
+  color:var(--deep);border-radius:10px;padding:12px 18px;text-decoration:none;font-weight:600;font-size:15px}
+.herosearch:hover{background:var(--tint2)}
