@@ -1,0 +1,227 @@
+[
+ {
+  "title": "Number",
+  "sub": "Cambridge IGCSE Mathematics 0580 · Core",
+  "slug": "0580-core-number",
+  "file": "site/data/0580-core-number.json",
+  "n": 1021,
+  "sections": 10,
+  "fig": 153
+ },
+ {
+  "title": "Algebra and graphs",
+  "sub": "Cambridge IGCSE Mathematics 0580 · Extended",
+  "slug": "0580-extended-algebra-and-graphs",
+  "file": "site/data/0580-extended-algebra-and-graphs.json",
+  "n": 817,
+  "sections": 20,
+  "fig": 155
+ },
+ {
+  "title": "Pure Mathematics 2 & 3",
+  "sub": "Cambridge AS & A Level Mathematics 9709",
+  "slug": "9709-pure-mathematics-2-3",
+  "file": "site/data/9709-pure-mathematics-2-3.json",
+  "n": 791,
+  "sections": 9,
+  "fig": 234
+ },
+ {
+  "title": "Algebra and graphs",
+  "sub": "Cambridge IGCSE Mathematics 0580 · Core",
+  "slug": "0580-core-algebra-and-graphs",
+  "file": "site/data/0580-core-algebra-and-graphs.json",
+  "n": 536,
+  "sections": 14,
+  "fig": 167
+ },
+ {
+  "title": "Pure Mathematics 1",
+  "sub": "Cambridge AS & A Level Mathematics 9709",
+  "slug": "9709-pure-mathematics-1",
+  "file": "site/data/9709-pure-mathematics-1.json",
+  "n": 513,
+  "sections": 9,
+  "fig": 201
+ },
+ {
+  "title": "Number",
+  "sub": "Cambridge IGCSE Mathematics 0580 · Extended",
+  "slug": "0580-extended-number",
+  "file": "site/data/0580-extended-number.json",
+  "n": 512,
+  "sections": 10,
+  "fig": 86
+ },
+ {
+  "title": "Geometry",
+  "sub": "Cambridge IGCSE Mathematics 0580 · Core",
+  "slug": "0580-core-geometry",
+  "file": "site/data/0580-core-geometry.json",
+  "n": 446,
+  "sections": 6,
+  "fig": 373
+ },
+ {
+  "title": "Probability & Statistics 1",
+  "sub": "Cambridge AS & A Level Mathematics 9709",
+  "slug": "9709-probability-statistics-1",
+  "file": "site/data/9709-probability-statistics-1.json",
+  "n": 390,
+  "sections": 6,
+  "fig": 328
+ },
+ {
+  "title": "Statistics",
+  "sub": "Cambridge IGCSE Mathematics 0580 · Core",
+  "slug": "0580-core-statistics",
+  "file": "site/data/0580-core-statistics.json",
+  "n": 366,
+  "sections": 5,
+  "fig": 297
+ },
+ {
+  "title": "Probability & Statistics 2",
+  "sub": "Cambridge AS & A Level Mathematics 9709",
+  "slug": "9709-probability-statistics-2",
+  "file": "site/data/9709-probability-statistics-2.json",
+  "n": 352,
+  "sections": 6,
+  "fig": 212
+ },
+ {
+  "title": "Mechanics",
+  "sub": "Cambridge AS & A Level Mathematics 9709",
+  "slug": "9709-mechanics",
+  "file": "site/data/9709-mechanics.json",
+  "n": 317,
+  "sections": 6,
+  "fig": 286
+ },
+ {
+  "title": "Mensuration",
+  "sub": "Cambridge IGCSE Mathematics 0580 · Extended",
+  "slug": "0580-extended-mensuration",
+  "file": "site/data/0580-extended-mensuration.json",
+  "n": 299,
+  "sections": 6,
+  "fig": 226
+ },
+ {
+  "title": "Statistics",
+  "sub": "Cambridge IGCSE Mathematics 0580 · Extended",
+  "slug": "0580-extended-statistics",
+  "file": "site/data/0580-extended-statistics.json",
+  "n": 292,
+  "sections": 5,
+  "fig": 248
+ },
+ {
+  "title": "Geometry",
+  "sub": "Cambridge IGCSE Mathematics 0580 · Extended",
+  "slug": "0580-extended-geometry",
+  "file": "site/data/0580-extended-geometry.json",
+  "n": 247,
+  "sections": 6,
+  "fig": 191
+ },
+ {
+  "title": "Transformations and vectors",
+  "sub": "Cambridge IGCSE Mathematics 0580 · Extended",
+  "slug": "0580-extended-transformations-and-vectors",
+  "file": "site/data/0580-extended-transformations-and-vectors.json",
+  "n": 233,
+  "sections": 9,
+  "fig": 171
+ },
+ {
+  "title": "Trigonometry",
+  "sub": "Cambridge IGCSE Mathematics 0580 · Extended",
+  "slug": "0580-extended-trigonometry",
+  "file": "site/data/0580-extended-trigonometry.json",
+  "n": 232,
+  "sections": 6,
+  "fig": 210
+ },
+ {
+  "title": "Mensuration",
+  "sub": "Cambridge IGCSE Mathematics 0580 · Core",
+  "slug": "0580-core-mensuration",
+  "file": "site/data/0580-core-mensuration.json",
+  "n": 226,
+  "sections": 5,
+  "fig": 166
+ },
+ {
+  "title": "Transformations and vectors",
+  "sub": "Cambridge IGCSE Mathematics 0580 · Core",
+  "slug": "0580-core-transformations-and-vectors",
+  "file": "site/data/0580-core-transformations-and-vectors.json",
+  "n": 204,
+  "sections": 8,
+  "fig": 170
+ },
+ {
+  "title": "Probability",
+  "sub": "Cambridge IGCSE Mathematics 0580 · Extended",
+  "slug": "0580-extended-probability",
+  "file": "site/data/0580-extended-probability.json",
+  "n": 144,
+  "sections": 5,
+  "fig": 98
+ },
+ {
+  "title": "Trigonometry",
+  "sub": "Cambridge IGCSE Mathematics 0580 · Core",
+  "slug": "0580-core-trigonometry",
+  "file": "site/data/0580-core-trigonometry.json",
+  "n": 137,
+  "sections": 4,
+  "fig": 122
+ },
+ {
+  "title": "Coordinate geometry",
+  "sub": "Cambridge IGCSE Mathematics 0580 · Extended",
+  "slug": "0580-extended-coordinate-geometry",
+  "file": "site/data/0580-extended-coordinate-geometry.json",
+  "n": 130,
+  "sections": 4,
+  "fig": 50
+ },
+ {
+  "title": "Probability",
+  "sub": "Cambridge IGCSE Mathematics 0580 · Core",
+  "slug": "0580-core-probability",
+  "file": "site/data/0580-core-probability.json",
+  "n": 122,
+  "sections": 5,
+  "fig": 89
+ },
+ {
+  "title": "Coordinate geometry",
+  "sub": "Cambridge IGCSE Mathematics 0580 · Core",
+  "slug": "0580-core-coordinate-geometry",
+  "file": "site/data/0580-core-coordinate-geometry.json",
+  "n": 85,
+  "sections": 4,
+  "fig": 73
+ },
+ {
+  "title": "Mixed questions",
+  "sub": "Cambridge IGCSE Mathematics 0580 · Core",
+  "slug": "0580-core-mixed-questions",
+  "file": "site/data/0580-core-mixed-questions.json",
+  "n": 51,
+  "sections": 1,
+  "fig": 29
+ },
+ {
+  "title": "Mixed questions",
+  "sub": "Cambridge IGCSE Mathematics 0580 · Extended",
+  "slug": "0580-extended-mixed-questions",
+  "file": "site/data/0580-extended-mixed-questions.json",
+  "n": 22,
+  "sections": 1,
+  "fig": 2
+ }
+]
