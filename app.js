@@ -5,6 +5,18 @@ const REPORT='https://docs.google.com/forms/d/e/1FAIpQLSfUrfP-0gKjM_a5YMM8PHrbRi
 /* ---- LaTeX + figure rendering: same rules as the printed book ---- */
 const DOL='\u0001';
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ---- GoatCounter: video button clicks are counted as events.
+   Name: video-<paper>-<season><year>-q<question>, e.g. video-0580-12-fm21-q18b ---- */
+const GC_SEASON={'feb/march':'fm','may/june':'mj','oct/nov':'on'};
+function gcName(it){
+  const m=String(it.src||'').match(/^(\d{4})\/(\d+)\s*·\s*([A-Za-z/]+)\s+(\d{4})\s*·\s*Question\s*(.*)$/);
+  if(m) return 'video-'+m[1]+'-'+m[2]+'-'+(GC_SEASON[m[3].toLowerCase()]||m[3].toLowerCase().replace(/[^a-z]/g,''))+m[4].slice(2)+'-q'+m[5].toLowerCase().replace(/[^a-z0-9]/g,'');
+  const id=String(it.url||'').match(/(?:youtu\.be\/|v=)([\w-]{11})/);
+  return 'video-'+(id?id[1]:String(it.src||'').toLowerCase().replace(/[^a-z0-9]+/g,'-'));
+}
+/* cards are drawn after count.js loads, so bind the new buttons again */
+function gcBind(){ if(window.goatcounter&&window.goatcounter.bind_events) window.goatcounter.bind_events(); }
 function tex(s){
   if(!s) return '';
   let out='';
@@ -59,7 +71,7 @@ async function initBook(){
     const due=it.soon&&it.soon!=='soon'?Date.parse(it.soon+' 00:00:00'):NaN;
     const live=!isNaN(due)&&due<=Date.now();
     if(it.soon&&!live) vid=`<span class="btn btn-vid off" title="This video is scheduled and goes live on that date"><img class="bi" src="img/gureba-mark.png" alt="">Video ${it.soon==='soon'?'coming soon':'from '+esc(it.soon)}</span>`;
-    else if(it.url) vid=`<a class="btn btn-vid" href="${it.url}" target="_blank" rel="noopener"><img class="bi" src="img/gureba-mark.png" alt="">Watch solution</a>`;
+    else if(it.url) vid=`<a class="btn btn-vid" href="${it.url}" target="_blank" rel="noopener" data-goatcounter-click="${esc(gcName(it))}" data-goatcounter-title="${esc((it.src||'')+(it.title?' \u00b7 '+it.title:''))}"><img class="bi" src="img/gureba-mark.png" alt="">Watch solution</a>`;
     else vid=`<span class="btn btn-vid off"><img class="bi" src="img/gureba-mark.png" alt="">No video yet</span>`;
     return `<article class="q ph" data-i="${idx}">
       <div class="qh"><span class="qn">${it._i}</span><span class="qt">${esc(it.title||'')}</span>
@@ -88,6 +100,7 @@ async function initBook(){
     main.innerHTML=html;
     side.innerHTML='<div class="st">Sections</div>'+nav;
     main.querySelectorAll('.q').forEach(el=>io.observe(el));
+    gcBind();
     spy();
   }
   main.addEventListener('click',e=>{
